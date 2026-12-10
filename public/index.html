@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpsCore - Smart Traffic Management System</title>
+<meta name="description" content="OpsCore: an educational four-way junction simulator with a live operations dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="i-live" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+  <symbol id="i-junction" viewBox="0 0 24 24"><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/><rect x="8" y="8" width="8" height="8" rx="2"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8z"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M10 21a2 2 0 004 0"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8M3 3v5h5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5h.01"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16l1.6-5.2a2 2 0 011.9-1.4h7a2 2 0 011.9 1.4L19 16M3 16h18v3H3z"/><circle cx="7.5" cy="19" r=".8"/><circle cx="16.5" cy="19" r=".8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/></symbol>
+  <symbol id="i-signal" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="20" rx="3"/><circle cx="12" cy="7" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="17" r="1.2"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <a class="brand" href="#overview" aria-label="OpsCore home">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+        <path d="M24 3l17 10v22L24 45 7 35V13z" fill="url(#lg)" opacity=".25" stroke="url(#lg)" stroke-width="2"/>
+        <path d="M24 3v21m0 0l17-11M24 24L7 13M24 24v21" stroke="url(#lg)" stroke-width="2" fill="none"/>
+      </svg>
+      <span class="brand-text"><b>OpsCore</b><small>Smart Traffic Management</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#overview" data-nav="overview"><svg class="ic"><use href="#i-dashboard"/></svg><span>Overview</span></a>
+      <a href="#intersection" data-nav="intersection"><svg class="ic"><use href="#i-live"/></svg><span>Live Intersection</span></a>
+      <a href="#junction" data-nav="junction"><svg class="ic"><use href="#i-junction"/></svg><span>Junction Management</span></a>
+      <a href="#vehicles" data-nav="vehicles"><svg class="ic"><use href="#i-truck"/></svg><span>Vehicle Monitoring</span></a>
+    </nav>
+    <div class="side-foot">
+      <p class="tagline">Intelligent Traffic.<br>Safer Intersections.<br>Smarter Decisions.</p>
+      <p class="sim-note">Educational simulator. Not connected to real signals or sensors.</p>
+      <button class="btn ghost small collapse-btn" id="collapse" type="button" aria-label="Collapse sidebar"><svg class="ic"><use href="#i-chevron"/></svg></button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Open navigation"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <div class="titles">
+        <div class="crumbs" id="crumbs">OpsCore / Overview</div>
+        <h1 id="page-title">Operations Overview</h1>
+      </div>
+      <div class="top-right">
+        <div class="pill" id="conn-pill" role="status"><i class="dot"></i><span id="conn-text">Connecting</span></div>
+        <div class="top-meta"><svg class="ic"><use href="#i-clock"/></svg><div><b id="clock">--:--:--</b><small id="last-refresh">No data yet</small></div></div>
+        <span class="icon-btn bell" aria-label="Warnings and alerts"><svg class="ic"><use href="#i-bell"/></svg><span class="badge" id="alert-badge" hidden>0</span></span>
+        <div class="profile" title="Demo profile. This project has no login."><span class="avatar"><svg class="ic"><use href="#i-user"/></svg></span><span class="who"><b>Demo user</b><small>placeholder</small></span></div>
+      </div>
+    </header>
+
+    <div class="banner" id="banner" role="alert" hidden></div>
+
+    <main id="views">
+      <!-- ============ OVERVIEW ============ -->
+      <section class="view" data-view="overview" aria-label="Overview">
+        <div class="cards" id="cards"></div>
+        <div class="ov">
+          <article class="panel span8"><div class="panel-h"><h2><i class="dot live"></i>Live Intersection</h2><div class="chips mount-chips"></div></div><div class="mount-xsec xsec-wrap"></div></article>
+          <div class="span4 stack">
+            <article class="panel"><div class="panel-h"><h2><svg class="ic"><use href="#i-signal"/></svg>Signal Status</h2></div><div class="mount-status"></div></article>
+            <article class="panel"><div class="panel-h"><h2><svg class="ic"><use href="#i-zap"/></svg>Traffic Control Center</h2></div><div class="mount-controls"></div></article>
+          </div>
+          <article class="panel span4"><div class="panel-h"><h2>Arrivals and served</h2><span class="hint">per minute, UTC</span></div><div class="chart-box"><canvas id="ov-timeline"></canvas><p class="empty" hidden></p></div></article>
+          <article class="panel span4"><div class="panel-h"><h2>Waiting by direction</h2><span class="hint">live queues</span></div><div class="chart-box"><canvas id="ov-queue"></canvas><p class="empty" hidden></p></div></article>
+          <article class="panel span4"><div class="panel-h"><h2>Recent events</h2></div><ul class="feed" id="ov-feed"></ul></article>
+        </div>
+      </section>
+
+      <!-- ============ LIVE INTERSECTION ============ -->
+      <section class="view" data-view="intersection" hidden aria-label="Live intersection">
+        <div class="ov">
+          <article class="panel span8"><div class="panel-h"><h2><i class="dot live"></i>Four-way junction</h2><div class="chips mount-chips"></div></div><div class="mount-xsec xsec-wrap"></div></article>
+          <div class="span4 stack">
+            <article class="panel"><div class="panel-h"><h2><svg class="ic"><use href="#i-signal"/></svg>Signal Status</h2></div><div class="mount-status"></div></article>
+            <article class="panel"><div class="panel-h"><h2><svg class="ic"><use href="#i-zap"/></svg>Traffic Control Center</h2></div><div class="mount-controls"></div></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ JUNCTION MANAGEMENT ============ -->
+      <section class="view" data-view="junction" hidden aria-label="Junction management">
+        <div class="ov">
+          <article class="panel span4"><div class="panel-h"><h2>Junction details</h2></div><dl class="kv" id="junction-kv"></dl></article>
+          <article class="panel span8">
+            <div class="panel-h"><h2>Scheduler settings</h2><span class="hint">saved in the database</span></div>
+            <form class="cfg" id="cfg-form" autocomplete="off">
+              <label>Minimum green (s)<input type="number" name="green_min" min="2" max="120" step="1"></label>
+              <label>Maximum green (s)<input type="number" name="green_max" min="5" max="300" step="1"></label>
+              <label>Yellow (s)<input type="number" name="yellow" min="1" max="10" step="1"></label>
+              <label>All-red (s)<input type="number" name="all_red" min="1" max="10" step="1"></label>
+              <label>Hysteresis<input type="number" name="hysteresis" min="0" max="2" step="0.05"></label>
+              <label>Starvation after (s)<input type="number" name="starvation_threshold" min="5" max="600" step="1"></label>
+              <label>Starvation bonus<input type="number" name="starvation_bonus" min="0" max="10000" step="10"></label>
+              <label>Auto traffic (vehicles/s, 0 = off)<input type="number" name="arrival_rate" min="0" max="2" step="0.05"></label>
+              <label>Max waiting for auto traffic<input type="number" name="auto_cap" min="4" max="60" step="1"></label>
+              <label>Weight: emergency<input type="number" name="w_EMERGENCY" min="0" max="1000" step="1"></label>
+              <label>Weight: truck<input type="number" name="w_TRUCK" min="0" max="1000" step="1"></label>
+              <label>Weight: forklift<input type="number" name="w_FORKLIFT" min="0" max="1000" step="1"></label>
+              <label>Weight: ordinary<input type="number" name="w_ORDINARY" min="0" max="1000" step="1"></label>
+              <div class="cfg-actions"><button class="btn primary" type="button" data-action="save-config">Save settings</button><span class="hint">Yellow and all-red clearance can never be skipped.</span></div>
+            </form>
+          </article>
+          <article class="panel span12">
+            <div class="panel-h"><h2>Priority score by approach</h2><span class="hint">score = priority load + 0.5 x queue + 0.5 x oldest wait + starvation bonus (weights editable above)</span></div>
+            <div class="table-wrap"><table class="tbl" id="score-table"><thead><tr><th>Approach</th><th>Signal</th><th>Queue</th><th>Priority load</th><th>Queue term</th><th>Wait term</th><th>Starvation</th><th>Score</th><th>Last change</th></tr></thead><tbody></tbody></table></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ VEHICLES ============ -->
+      <section class="view" data-view="vehicles" hidden aria-label="Vehicle monitoring">
+        <div class="ov">
+          <article class="panel span8">
+            <div class="panel-h"><h2>Vehicles</h2>
+              <div class="filters">
+                <select id="vf-direction" aria-label="Filter by direction"><option value="">All directions</option><option>NORTH</option><option>EAST</option><option>SOUTH</option><option>WEST</option></select>
+                <select id="vf-status" aria-label="Filter by status"><option value="">All statuses</option><option>WAITING</option><option>SERVED</option><option>CANCELLED</option></select>
+                <select id="vf-type" aria-label="Filter by type"><option value="">All types</option><option>EMERGENCY</option><option>TRUCK</option><option>FORKLIFT</option><option>ORDINARY</option></select>
+              </div>
+            </div>
+            <div class="table-wrap"><table class="tbl" id="veh-table"><thead><tr><th>Code</th><th>Type</th><th>Approach</th><th>Status</th><th>Wait</th><th>Arrived</th><th></th></tr></thead><tbody></tbody></table></div>
+            <p class="empty-row" id="veh-empty" hidden>No vehicles match these filters. Add one with the form.</p>
+            <div class="pager"><button class="btn ghost small" data-action="veh-prev" type="button">Previous</button><span id="veh-page" class="hint"></span><button class="btn ghost small" data-action="veh-next" type="button">Next</button></div>
+          </article>
+          <article class="panel span4"><div class="panel-h"><h2><svg class="ic"><use href="#i-plus"/></svg>Add a vehicle</h2></div><div class="mount-addv"></div></article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<!-- ============ TEMPLATES ============ -->
+<template id="tpl-controls">
+  <div class="controls">
+    <div class="ctl-group">
+      <span class="ctl-label">Operating mode</span>
+      <div class="seg" role="group" aria-label="Operating mode">
+        <button type="button" data-action="mode" data-mode="AUTO">Automatic</button>
+        <button type="button" data-action="mode" data-mode="MANUAL">Manual</button>
+      </div>
+    </div>
+    <div class="ctl-group">
+      <span class="ctl-label">Request green for a direction <small>(switches to manual mode)</small></span>
+      <div class="dirpad">
+        <button type="button" class="btn ghost" data-action="manual" data-dir="NORTH"><svg class="ic"><use href="#i-up"/></svg>North</button>
+        <button type="button" class="btn ghost" data-action="manual" data-dir="EAST"><svg class="ic"><use href="#i-right"/></svg>East</button>
+        <button type="button" class="btn ghost" data-action="manual" data-dir="SOUTH"><svg class="ic"><use href="#i-down"/></svg>South</button>
+        <button type="button" class="btn ghost" data-action="manual" data-dir="WEST"><svg class="ic"><use href="#i-left"/></svg>West</button>
+      </div>
+    </div>
+    <div class="ctl-group">
+      <span class="ctl-label">Emergency vehicle</span>
+      <div class="row">
+        <select name="em-direction" aria-label="Emergency direction"><option>NORTH</option><option>EAST</option><option>SOUTH</option><option>WEST</option></select>
+        <button type="button" class="btn danger grow" data-action="emergency"><svg class="ic"><use href="#i-alert"/></svg>Request priority</button>
+      </div>
+    </div>
+    <div class="ctl-group addv">
+      <span class="ctl-label">Add a vehicle</span>
+      <div class="row">
+        <select name="direction" aria-label="Vehicle direction"><option>NORTH</option><option>EAST</option><option>SOUTH</option><option>WEST</option></select>
+        <select name="vehicle_type" aria-label="Vehicle type"><option value="ORDINARY">Ordinary</option><option value="TRUCK">Truck</option><option value="FORKLIFT">Forklift</option><option value="EMERGENCY">Emergency</option></select>
+        <button type="button" class="btn primary" data-action="add-vehicle"><svg class="ic"><use href="#i-plus"/></svg>Add</button>
+      </div>
+    </div>
+    <div class="ctl-group">
+      <span class="ctl-label">Simulation</span>
+      <div class="grid2">
+        <button type="button" class="btn ghost" data-action="cycle"><svg class="ic"><use href="#i-play"/></svg>Simulate one cycle</button>
+        <button type="button" class="btn ghost" data-action="tick"><svg class="ic"><use href="#i-timer"/></svg>Step 5 seconds</button>
+        <button type="button" class="btn ghost" data-action="toggle-pause" data-role="pause-btn"><svg class="ic"><use href="#i-pause"/></svg><span>Pause</span></button>
+        <button type="button" class="btn ghost" data-action="reset"><svg class="ic"><use href="#i-reset"/></svg>Reset demo</button>
+      </div>
+      <button type="button" class="btn ghost" data-action="auto-traffic" data-role="auto-btn"><svg class="ic"><use href="#i-car"/></svg><span>Auto traffic: off</span></button>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-addv">
+  <div class="controls">
+    <div class="ctl-group addv">
+      <div class="form-col">
+        <label>Approach<select name="direction"><option>NORTH</option><option>EAST</option><option>SOUTH</option><option>WEST</option></select></label>
+        <label>Vehicle type<select name="vehicle_type"><option value="ORDINARY">Ordinary</option><option value="TRUCK">Truck</option><option value="FORKLIFT">Forklift</option><option value="EMERGENCY">Emergency</option></select></label>
+        <label>Vehicle code <small>(optional, generated if empty)</small><input name="vehicle_code" maxlength="32" placeholder="e.g. TRK-204" autocomplete="off"></label>
+        <button type="button" class="btn primary" data-action="add-vehicle"><svg class="ic"><use href="#i-plus"/></svg>Add vehicle</button>
+        <p class="hint">Emergency vehicles create an emergency request. The signal still completes YELLOW and ALL-RED first.</p>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"
+        onerror="var s=document.createElement('script');s.src='/static/vendor/chart.umd.min.js';document.head.appendChild(s);"></script>
+<script src="/static/js/app.js"></script>
+<script src="/static/js/scene3d.js"></script>
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>
